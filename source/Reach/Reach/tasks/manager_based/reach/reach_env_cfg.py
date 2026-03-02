@@ -234,6 +234,13 @@ class EventCfg:
 class RewardsCfg:
     """Reward terms for the MDP."""
 
+    # Reward development
+    end_effector_orientation_tracking = RewTerm(
+        func=mdp.orientation_command_error,
+        weight=-0.1,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=["ee_link"]), "command_name": "ee_pose"},
+    )
+
     # task terms
     end_effector_position_tracking = RewTerm(
         func=mdp.position_command_error,
