@@ -339,7 +339,7 @@ class ReachEnvCfg(ManagerBasedRLEnvCfg):
         # simulation settings
         self.sim.dt = 1.0 / 60.0
 
-
+#test 
 @configclass
 class ReachEnvCfg_PLAY(ReachEnvCfg):
     def __post_init__(self):
